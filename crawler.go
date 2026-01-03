@@ -22,11 +22,13 @@ func crawl(url string) (*Document, []string, error) {
 	}
 	defer response.Body.Close()
 
+	// Scrape data from html page
 	doc, err := goquery.NewDocumentFromReader(response.Body)
 	if err != nil {
 		return nil, nil, err
 	}
 
+	// Find title tag
 	title := strings.TrimSpace(doc.Find("title").Text())
 
 	content := strings.TrimSpace(doc.Find("main").Text())
